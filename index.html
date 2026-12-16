@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="site-version" content="mobile-v5">
+<meta name="site-version" content="mobile-v6">
 <meta name="description" content="Утеплённая плоская кровля и монтаж ПВХ-мембраны для загородных домов в Санкт-Петербурге и Ленобласти. Обсудите свой объект с Сергеем: +7 (921) 976-11-98.">
 <title>Плоская кровля для вашего дома — Сергей, СПб и Ленобласть</title>
 <style>
@@ -193,6 +193,17 @@ h1,.eyebrow{position:relative;top:-10px}
  .menu-panel .phone{font-size:19px;padding:8px 4px;min-height:44px;display:flex;align-items:center}
  .header .menu-panel .contact>.pill{display:flex;width:100%;font-size:16px;min-height:50px;padding:14px 18px}
 }
+
+.menu-panel-heading{display:none}
+@media(max-width:760px){
+ .header .menu-panel{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:0;padding:max(20px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));box-shadow:none;z-index:100;overflow-y:auto}
+ .header.menu-open .menu-panel{gap:22px}
+ .menu-panel-heading{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;font-size:23px;min-height:48px}
+ .menu-close{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:35px;line-height:1;cursor:pointer}
+ .header .menu-panel #main-nav a,.header .menu-panel #main-nav button{font-size:22px;padding:20px 4px;min-height:64px}
+ .menu-panel .contact{margin-top:auto;padding-top:20px}
+ body:has(.header.menu-open){overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -201,6 +212,7 @@ h1,.eyebrow{position:relative;top:-10px}
 <a class="brand" href="https://www.instagram.com/krovlya_membrana_spb/" target="_blank" rel="noopener noreferrer">Мембранная кровля<small>Сергей · Санкт-Петербург и Ленобласть</small></a>
 <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu-panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
 <div class="menu-panel" id="mobile-menu-panel">
+<div class="menu-panel-heading"><strong>Меню</strong><button class="menu-close" type="button" aria-label="Закрыть меню">×</button></div>
 <nav class="nav" id="main-nav" aria-label="Главное меню"><button type="button" data-open="services-dialog">Услуги</button><button type="button" data-open="materials-dialog">Материалы</button><a href="https://www.instagram.com/krovlya_membrana_spb/" target="_blank" rel="noopener noreferrer">Работы</a><button type="button" data-open="estimate-dialog">Расчёт</button><button type="button" data-open="contact-dialog">Контакты</button></nav>
 <div class="contact"><a class="phone" href="tel:+79219761198">+7 (921) 976-11-98</a><a class="pill dark" href="https://wa.me/79219761198" target="_blank" rel="noopener noreferrer">Обсудить кровлю</a></div>
 </div>
@@ -233,14 +245,23 @@ h1,.eyebrow{position:relative;top:-10px}
  'use strict';
  const header=document.querySelector('.header'),menuToggle=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
  function closeMenu(){header.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню');}
+ document.querySelector('.menu-close').addEventListener('click',()=>{closeMenu();menuToggle.focus();});
  menuToggle.addEventListener('click',()=>{
   const open=header.classList.toggle('menu-open');
   menuToggle.setAttribute('aria-expanded',String(open));
   menuToggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
+  if(open)document.querySelector('.menu-close').focus();
  });
  document.getElementById('mobile-menu-panel').addEventListener('click',event=>{if(event.target.closest('a,button'))closeMenu();});
  document.addEventListener('click',event=>{if(!header.contains(event.target))closeMenu();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.classList.contains('menu-open')){closeMenu();menuToggle.focus();}});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Tab'&&header.classList.contains('menu-open')){
+   const items=[...document.getElementById('mobile-menu-panel').querySelectorAll('a,button')];
+   const first=items[0],last=items[items.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+  if(event.key==='Escape'&&header.classList.contains('menu-open')){closeMenu();menuToggle.focus();}});
  header.addEventListener('focusout',()=>{setTimeout(()=>{if(!header.contains(document.activeElement))closeMenu();},0);});
  window.matchMedia('(min-width:761px)').addEventListener('change',closeMenu);
 
