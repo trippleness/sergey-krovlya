@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="site-version" content="mobile-v3">
+<meta name="site-version" content="mobile-v4">
 <meta name="description" content="Утеплённая плоская кровля и монтаж ПВХ-мембраны для загородных домов в Санкт-Петербурге и Ленобласти. Обсудите свой объект с Сергеем: +7 (921) 976-11-98.">
 <title>Плоская кровля для вашего дома — Сергей, СПб и Ленобласть</title>
 <style>
@@ -173,6 +173,13 @@ h1,.eyebrow{position:relative;top:-10px}
  h1{font-size:30px}.floating strong{font-size:14px}
 }
 
+/* Mobile menu stays collapsed until the hamburger is pressed. */
+@media(max-width:760px){
+ .header:not(.menu-open) #main-nav{display:none!important}
+ .header.menu-open #main-nav{display:flex;flex-direction:column}
+ h1{font-size:clamp(34px,9.3vw,51px);line-height:1.07;letter-spacing:-1.5px}
+}
+@media(max-width:360px){h1{font-size:clamp(30px,9.3vw,34px);letter-spacing:-1.3px}}
 </style>
 </head>
 <body>
