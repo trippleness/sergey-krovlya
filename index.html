@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="site-version" content="mobile-v4">
+<meta name="site-version" content="mobile-v5">
 <meta name="description" content="Утеплённая плоская кровля и монтаж ПВХ-мембраны для загородных домов в Санкт-Петербурге и Ленобласти. Обсудите свой объект с Сергеем: +7 (921) 976-11-98.">
 <title>Плоская кровля для вашего дома — Сергей, СПб и Ленобласть</title>
 <style>
@@ -180,15 +180,30 @@ h1,.eyebrow{position:relative;top:-10px}
  h1{font-size:clamp(34px,9.3vw,51px);line-height:1.07;letter-spacing:-1.5px}
 }
 @media(max-width:360px){h1{font-size:clamp(30px,9.3vw,34px);letter-spacing:-1.3px}}
+
+.menu-panel{display:contents}
+@media(max-width:760px){
+ .header{min-height:86px;grid-template-rows:auto;padding:17px 0;gap:12px}
+ .menu-toggle{align-self:center}
+ .menu-panel{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:12px 18px 20px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 45px #20281b26;max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain}
+ .header.menu-open .menu-panel{display:flex;flex-direction:column;gap:16px}
+ .header .menu-panel #main-nav{position:static;display:flex;flex-direction:column;box-shadow:none;border:0;padding:0;gap:0}
+ .header:not(.menu-open) .menu-panel #main-nav{display:none!important}
+ .menu-panel .contact{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:14px}
+ .menu-panel .phone{font-size:19px;padding:8px 4px;min-height:44px;display:flex;align-items:center}
+ .header .menu-panel .contact>.pill{display:flex;width:100%;font-size:16px;min-height:50px;padding:14px 18px}
+}
 </style>
 </head>
 <body>
 <div class="screen">
 <header class="header">
 <a class="brand" href="https://www.instagram.com/krovlya_membrana_spb/" target="_blank" rel="noopener noreferrer">Мембранная кровля<small>Сергей · Санкт-Петербург и Ленобласть</small></a>
-<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu-panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<div class="menu-panel" id="mobile-menu-panel">
 <nav class="nav" id="main-nav" aria-label="Главное меню"><button type="button" data-open="services-dialog">Услуги</button><button type="button" data-open="materials-dialog">Материалы</button><a href="https://www.instagram.com/krovlya_membrana_spb/" target="_blank" rel="noopener noreferrer">Работы</a><button type="button" data-open="estimate-dialog">Расчёт</button><button type="button" data-open="contact-dialog">Контакты</button></nav>
 <div class="contact"><a class="phone" href="tel:+79219761198">+7 (921) 976-11-98</a><a class="pill dark" href="https://wa.me/79219761198" target="_blank" rel="noopener noreferrer">Обсудить кровлю</a></div>
+</div>
 </header>
 <main class="hero">
 <section class="copy" aria-labelledby="hero-title">
@@ -223,7 +238,7 @@ h1,.eyebrow{position:relative;top:-10px}
   menuToggle.setAttribute('aria-expanded',String(open));
   menuToggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
  });
- nav.addEventListener('click',event=>{if(event.target.closest('a,button'))closeMenu();});
+ document.getElementById('mobile-menu-panel').addEventListener('click',event=>{if(event.target.closest('a,button'))closeMenu();});
  document.addEventListener('click',event=>{if(!header.contains(event.target))closeMenu();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.classList.contains('menu-open')){closeMenu();menuToggle.focus();}});
  header.addEventListener('focusout',()=>{setTimeout(()=>{if(!header.contains(document.activeElement))closeMenu();},0);});
